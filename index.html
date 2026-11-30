@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoardFlow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">BoardFlow</span></div>
+    <div class="board-title-wrap">
+      <button type="button" class="board-title" id="boardTitle" title="Rename board"></button>
+      <input type="text" class="board-title-input" id="boardTitleInput" maxlength="80" aria-label="Board name" hidden>
+      <span class="card-total" id="cardTotal"></span>
+    </div>
+    <span class="status" id="status" aria-live="polite">Saved</span>
+    <button type="button" class="icon-btn" id="boardMenuBtn" aria-label="Board menu" title="Board menu">&#8943;</button>
+  </header>
+
+  <div class="banners" id="banners"></div>
+
+  <main class="board" id="board" aria-label="Board"></main>
+
+  <footer class="foot" id="foot">Saved in this browser</footer>
+
+  <!-- Card details window -->
+  <div class="modal-backdrop" id="cardModal" hidden>
+    <div class="modal card-modal" role="dialog" aria-modal="true" aria-labelledby="cardTitleInput">
+      <button type="button" class="icon-btn modal-close" id="cardClose" aria-label="Close">&times;</button>
+      <textarea id="cardTitleInput" class="card-title-input" rows="1" maxlength="300" aria-label="Card title"></textarea>
+      <div class="card-in" id="cardIn"></div>
+      <label class="field-label" for="cardDesc">Description</label>
+      <textarea id="cardDesc" class="card-desc" rows="4" placeholder="Add more detail..."></textarea>
+      <div class="field-label">Move to</div>
+      <div class="move-row">
+        <select id="moveList" aria-label="List"></select>
+        <select id="movePos" aria-label="Position">
+          <option value="top">Top</option>
+          <option value="bottom">Bottom</option>
+        </select>
+        <button type="button" class="btn" id="moveBtn">Move</button>
+      </div>
+      <div class="card-dates" id="cardDates"></div>
+      <div class="card-modal-foot">
+        <button type="button" class="btn danger-outline" id="deleteCardBtn">Delete card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared menu and confirm dialog -->
+  <div class="menu" id="menu" role="menu" hidden></div>
+  <div class="modal-backdrop" id="dialog" hidden>
+    <div class="modal small-modal" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <h2 class="modal-title" id="dialogTitle"></h2>
+      <p class="modal-text" id="dialogText"></p>
+      <div class="modal-actions" id="dialogActions"></div>
+    </div>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
